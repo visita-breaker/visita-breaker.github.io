@@ -205,24 +205,7 @@ fieldset{border:0;padding:0;margin:12px 0}
 .demo{font-size:.78rem;color:var(--mute);text-align:center;margin-top:10px}
 </style>
 <!-- pantalla de acceso -->
-<div id="lockScr" style="position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Outfit,system-ui,sans-serif">
-  <form id="lockForm" style="width:min(320px,100%);text-align:center" autocomplete="off">
-    <div style="font-size:2.4rem;margin-bottom:6px">🔒</div>
-    <div style="font-weight:800;font-size:1.25rem;letter-spacing:.02em">Acceso restringido</div>
-    <div style="color:#9a9aa3;font-size:.9rem;margin:4px 0 18px">Introduce la contraseña para entrar al simulacro</div>
-    <input id="lockPw" type="password" inputmode="numeric" maxlength="12" aria-label="Contraseña" autofocus
-      style="width:100%;box-sizing:border-box;background:#111;border:1px solid #333;border-radius:12px;color:#fff;font-size:1.4rem;letter-spacing:.4em;text-align:center;padding:12px">
-    <button type="submit" style="margin-top:12px;width:100%;background:#FF4E00;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:1rem;cursor:pointer">Entrar</button>
-    <div id="lockErr" style="color:#ff6b5a;font-size:.88rem;min-height:1.3em;margin-top:10px"></div>
-  </form>
-</div>
-<script>(function(){const k='simPaso',el=document.getElementById('lockScr');
-  // el PIN se pide siempre al abrir; solo se salta al cambiar de ALFA a BETA (o al revés) dentro del simulacro
-  try{sessionStorage.removeItem('simAcceso');const t=+sessionStorage.getItem(k)||0;sessionStorage.removeItem(k);if(Date.now()-t<15000){el.remove();return}}catch(e){}
-  const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-  document.getElementById('lockForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('lockPw');
-    if(h(i.value.trim())===h('05'+'77')){el.remove()}
-    else{document.getElementById('lockErr').textContent='Contraseña incorrecta';i.value='';i.focus()}})})();</script>
+
 
 <header class="top">
   <div class="brand"><small>Serveo · CPD ARASUR · Simulacro 3D</small><h1>Extracción de breaker y puesta a tierra</h1></div>
